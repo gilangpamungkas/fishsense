@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FishSense — Spotting fish spoilage before you can smell it</title>
+<meta name="description" content="FishSense is a small, reusable sensor that rides inside a chilled fish box, detecting spoilage gases and tracking temperature and humidity — an early sign of freshness and safety.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#0a2233;      /* deep sea navy */
+    --deep-2:#0e2c42;
+    --teal:#1fb0ab;      /* fresh sensor signal */
+    --teal-soft:#7fd6d2;
+    --ice:#eef6f7;       /* cold light */
+    --coral:#ff6b52;     /* spoilage / safety alert */
+    --paper:#ffffff;
+    --ink:#0a2233;
+    --muted:#5b7180;
+    --line:#dbe7ea;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--ice);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 22px}
+  h1,h2,h3,.display{font-family:"Space Grotesk",sans-serif;letter-spacing:-0.01em}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(165deg,var(--deep) 0%,var(--deep-2) 100%);
+    color:var(--ice);
+    padding:54px 0 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--teal-soft);margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(30px,8vw,46px);font-weight:700;line-height:1.05;color:#fff;
+    margin-bottom:16px;
+  }
+  .hero h1 .accent{color:var(--teal)}
+  .hero p.lead{font-size:clamp(15px,4vw,17px);color:#c4d6de;max-width:34ch}
+
+  /* signature chart */
+  .chart{margin:30px 0 4px;width:100%}
+  .chart svg{width:100%;height:auto;display:block}
+  .chart .cap{font-size:12.5px;color:#9fb6c0;margin-top:8px;text-align:center;font-family:"Space Grotesk",sans-serif}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:40px 0}
+  .kicker{
+    font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:600;
+    letter-spacing:0.16em;text-transform:uppercase;color:var(--teal);
+    margin-bottom:14px;
+  }
+  .intro p{font-size:16.5px;margin-bottom:14px;color:#26424f}
+  .intro p:last-child{margin-bottom:0}
+  .intro .sniff{color:var(--deep);font-weight:600}
+
+  /* what it does */
+  .does{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cards{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+  .card{
+    display:flex;gap:16px;align-items:flex-start;
+    padding:20px 0;border-bottom:1px solid var(--line);
+  }
+  .card:last-child{border-bottom:none}
+  .card .ic{flex:0 0 44px;height:44px;width:44px;border-radius:12px;
+    background:var(--ice);display:grid;place-items:center}
+  .card .ic svg{width:24px;height:24px}
+  .card h3{font-size:17px;font-weight:600;margin-bottom:4px}
+  .card p{font-size:14.5px;color:var(--muted)}
+
+  /* why it matters */
+  .why .pair{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+  .why .bit{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--teal);
+    border-radius:12px;padding:18px 18px}
+  .why .bit.safety{border-left-color:var(--coral)}
+  .why .bit h3{font-size:16px;margin-bottom:4px}
+  .why .bit p{font-size:14.5px;color:var(--muted)}
+
+  /* dashboard */
+  .dash{background:var(--deep);color:var(--ice)}
+  .dash .kicker{color:var(--teal-soft)}
+  .dash h2{font-size:22px;color:#fff;margin-bottom:10px}
+  .dash p.sub{font-size:15px;color:#a9c2cd;margin-bottom:22px;max-width:44ch}
+  .panel{
+    background:rgba(255,255,255,0.04);
+    border:1px dashed rgba(127,214,210,0.5);
+    border-radius:16px;min-height:230px;
+    display:grid;place-items:center;text-align:center;padding:34px 20px;
+  }
+  .panel .dot{width:10px;height:10px;border-radius:50%;background:var(--teal);
+    display:inline-block;margin-right:8px;animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  .panel .label{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:15px;color:#dcebef}
+  .panel .note{font-size:13px;color:#8fabb6;margin-top:8px;max-width:36ch}
+  /* When Grafana is ready: delete .panel above and paste an <iframe> where marked below. */
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--deep-2);color:#9fb6c0;padding:30px 0 40px;font-size:13px}
+  footer .brand{font-family:"Space Grotesk",sans-serif;color:#fff;font-weight:600;font-size:15px;margin-bottom:6px}
+  footer a{color:var(--teal-soft);text-decoration:none;border-bottom:1px solid rgba(127,214,210,.35)}
+  footer .meta{margin-top:4px;line-height:1.7}
+
+  @media (prefers-reduced-motion: reduce){
+    .panel .dot{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Connected Environments · UCL CASA · 2026</div>
+      <h1>Spotting fish spoilage <span class="accent">before you can smell it.</span></h1>
+      <p class="lead">A small, reusable sensor that rides inside a chilled fish box and reads the earliest signs of spoilage.</p>
+
+      <div class="chart" aria-label="Chart: spoilage gas rises over time. FishSense detects it earlier than the human nose.">
+        <svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" role="img">
+          <!-- axes -->
+          <line x1="54" y1="210" x2="580" y2="210" stroke="#33566a" stroke-width="1.5"/>
+          <line x1="54" y1="30" x2="54" y2="210" stroke="#33566a" stroke-width="1.5"/>
+          <!-- smell threshold -->
+          <line x1="54" y1="96" x2="580" y2="96" stroke="#ff6b52" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.8"/>
+          <text x="60" y="88" fill="#ff9482" font-family="Space Grotesk" font-size="12">smell threshold</text>
+          <!-- spoilage curve -->
+          <path d="M60,205 C 250,203 360,182 440,140 C 495,110 540,70 574,44"
+                fill="none" stroke="#1fb0ab" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- FishSense detect marker (earlier, lower gas) -->
+          <line x1="360" y1="182" x2="360" y2="210" stroke="#7fd6d2" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="360" cy="182" r="6" fill="#1fb0ab" stroke="#eef6f7" stroke-width="2"/>
+          <text x="352" y="172" text-anchor="end" fill="#bfe4e1" font-family="Space Grotesk" font-size="13" font-weight="600">FishSense detects</text>
+          <!-- nose marker (later, at threshold) -->
+          <line x1="470" y1="96" x2="470" y2="210" stroke="#ff8a76" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="470" cy="96" r="6" fill="#ff6b52" stroke="#eef6f7" stroke-width="2"/>
+          <text x="478" y="90" fill="#ffb3a5" font-family="Space Grotesk" font-size="13" font-weight="600">your nose</text>
+          <!-- axis labels -->
+          <text x="316" y="238" text-anchor="middle" fill="#9fb6c0" font-family="Space Grotesk" font-size="12">Time in storage →</text>
+          <text x="44" y="30" text-anchor="end" fill="#9fb6c0" font-family="Space Grotesk" font-size="12" transform="rotate(-90 44 30)" style="transform-box:fill-box;transform-origin:center"></text>
+        </svg>
+        <div class="cap">Gas builds up long before the smell — FishSense catches it first.</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="wrap">
+      <div class="kicker">What is FishSense?</div>
+      <p>Have you ever wondered if the fish you're buying is still fresh — and safe to eat? Fish starts to spoil and release tiny amounts of gas long before you can smell it.</p>
+      <p>FishSense is a small sensor that sits inside a chilled fish box during transport and storage. It continuously <span class="sniff">"sniffs"</span> these gases and also measures the temperature and humidity around the fish — the conditions that decide how quickly it spoils.</p>
+      <p>Designed to be reused across many shipments, it gives an early, clear sign of freshness — helping suppliers and shops cut food waste and keep bad fish off the shelf.</p>
+    </div>
+  </section>
+
+  <!-- WHAT IT DOES -->
+  <section class="does">
+    <div class="wrap">
+      <div class="kicker">How it works</div>
+      <div class="cards">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1fb0ab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c1.5 0 2-1 3.5-1s2 1 3.5 1 2-1 3.5-1 2 1 3.5 1"/><path d="M4 18c1.5 0 2-1 3.5-1s2 1 3.5 1 2-1 3.5-1 2 1 3.5 1"/><path d="M12 3v7"/><circle cx="12" cy="10" r="1.4" fill="#1fb0ab"/></svg></div>
+          <div><h3>Sniffs the gases</h3><p>Detects the faint gases fish give off as they spoil — long before any smell reaches your nose.</p></div>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1fb0ab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5V5a2 2 0 0 1 4 0v8.5a4 4 0 1 1-4 0z"/><path d="M12 8v5.5"/></svg></div>
+          <div><h3>Watches the conditions</h3><p>Tracks the temperature and humidity inside the box — what really controls how fast fish goes off.</p></div>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1fb0ab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></div>
+          <div><h3>Reusable, inside the box</h3><p>Rides along inside a chilled fish box and can be cleaned and reused across many shipments.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY IT MATTERS -->
+  <section class="why">
+    <div class="wrap">
+      <div class="kicker">Why it matters</div>
+      <div class="pair">
+        <div class="bit">
+          <h3>Less waste</h3>
+          <p>Huge amounts of fish are thrown away because no one can tell exactly when it started to go off. An honest signal of freshness means less good fish binned by guesswork.</p>
+        </div>
+        <div class="bit safety">
+          <h3>Safer to eat</h3>
+          <p>Spoiling fish and a warming box are warning signs for food safety. Catching them early helps keep fish that isn't safe from reaching people's plates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD (Grafana goes here later) -->
+  <section class="dash">
+    <div class="wrap">
+      <div class="kicker">Live data</div>
+      <h2>Sensor dashboard</h2>
+      <p class="sub">Readings from a fish spoilage trial — gas, temperature and humidity over time.</p>
+
+      <!-- ============================================================= -->
+      <!-- WHEN GRAFANA IS READY:                                        -->
+      <!-- 1. In Grafana Cloud, make the dashboard a "Public dashboard"  -->
+      <!--    (or a panel → Share → Embed) and copy the <iframe> code.   -->
+      <!-- 2. DELETE the <div class="panel">...</div> block below.       -->
+      <!-- 3. PASTE the Grafana <iframe> here. Add width="100%" and a    -->
+      <!--    height (e.g. 420) so it fills the space on a phone.        -->
+      <!-- <iframe src="PASTE_GRAFANA_URL" width="100%" height="420"     -->
+      <!--   frameborder="0" style="border-radius:16px;"></iframe>       -->
+      <!-- ============================================================= -->
+
+      <div class="panel">
+        <div>
+          <div class="label"><span class="dot"></span>Live dashboard coming soon</div>
+          <div class="note">Sensor readings from a spoilage trial will appear here during the exhibition.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="brand">FishSense</div>
+      <div class="meta">
+        MSc Connected Environments · UCL Bartlett Centre for Advanced Spatial Analysis<br>
+        Gilang Pamungkas · 2026<br>
+        <a href="https://github.com/gilangpamungkas" target="_blank" rel="noopener">github.com/gilangpamungkas</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
